@@ -1,0 +1,162 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Timemula.Application.Repositories.AccountingTransactionRepositories;
+using Timemula.Application.Repositories.ActualCustomerLessonRepositories;
+using Timemula.Application.Repositories.ArtPackagesRepositories;
+using Timemula.Application.Repositories.ArtServiceRepositories;
+using Timemula.Application.Repositories.BloodGroupRepositories;
+using Timemula.Application.Repositories.CashBoxRepositories;
+using Timemula.Application.Repositories.CashBoxTransactionRepositories;
+using Timemula.Application.Repositories.CategoryRepositories;
+using Timemula.Application.Repositories.CityRepositories;
+using Timemula.Application.Repositories.ClassroomRepositories;
+using Timemula.Application.Repositories.CompanyRepositories;
+using Timemula.Application.Repositories.CustomerHealthRepositories;
+using Timemula.Application.Repositories.CustomerInstallmentRepositories;
+using Timemula.Application.Repositories.CustomerLessonRepositories;
+using Timemula.Application.Repositories.CustomerLessonTempRepositories;
+using Timemula.Application.Repositories.CustomerRepositories;
+using Timemula.Application.Repositories.DeptCollectionRepositories;
+using Timemula.Application.Repositories.DiseaseMainRepositories;
+using Timemula.Application.Repositories.DistrictRepositories;
+using Timemula.Application.Repositories.EducatorClassroomRepositories;
+using Timemula.Application.Repositories.EducatorDaysHoursRepositories;
+using Timemula.Application.Repositories.EducatorLessonCostRepositories;
+using Timemula.Application.Repositories.ErrLogRepositories;
+using Timemula.Application.Repositories.InstallmentMainRepositories;
+using Timemula.Application.Repositories.InstallmentSubRepositories;
+using Timemula.Application.Repositories.LessonEducatorRepositories;
+using Timemula.Application.Repositories.LessonRepositories;
+using Timemula.Application.Repositories.MeetingRequestRepositories;
+using Timemula.Application.Repositories.PackageClassroomRepositories;
+using Timemula.Application.Repositories.ParentTypeRepositories;
+using Timemula.Application.Repositories.ParticipantRepositories;
+using Timemula.Application.Repositories.ParticipantTypeRepositories;
+using Timemula.Application.Repositories.PaymentRepositories;
+using Timemula.Application.Repositories.PaymentTypeRepositories;
+using Timemula.Application.Repositories.ProductRepositories;
+using Timemula.Application.Repositories.SalaryTypeRepositories;
+using Timemula.Application.Repositories.SearchResourceRepositories;
+using Timemula.Application.Repositories.StaffRepositories;
+using Timemula.Application.Repositories.StaffTypeRepositories;
+using Timemula.Application.Repositories.SubCategoryRepositories;
+using Timemula.Application.Repositories.SubServiceClassroomRepositories;
+using Timemula.Application.Repositories.SubServiceRepositories;
+using Timemula.Application.Repositories.SupplierRepositories;
+using Timemula.Application.Repositories.UserRepositories;
+using Timemula.Domain;
+using Timemula.Persistence.Interceptors;
+using Timemula.Persistence.Repositories.AccountingTransactionRepositories;
+using Timemula.Persistence.Repositories.ActualCustomerLessonRepositories;
+using Timemula.Persistence.Repositories.ArtPackagesRepositories;
+using Timemula.Persistence.Repositories.ArtServiceRepositories;
+using Timemula.Persistence.Repositories.BloodGroupRepositories;
+using Timemula.Persistence.Repositories.CashBoxRepositories;
+using Timemula.Persistence.Repositories.CashBoxTransactionRepositories;
+using Timemula.Persistence.Repositories.CategoryRepositories;
+using Timemula.Persistence.Repositories.CityRepositories;
+using Timemula.Persistence.Repositories.ClassroomRepositories;
+using Timemula.Persistence.Repositories.CompanyRepositories;
+using Timemula.Persistence.Repositories.CustomerHealthRepositories;
+using Timemula.Persistence.Repositories.CustomerInstallmentRepositories;
+using Timemula.Persistence.Repositories.CustomerLessonRepositories;
+using Timemula.Persistence.Repositories.CustomerLessonTempRepositories;
+using Timemula.Persistence.Repositories.CustomerRepositories;
+using Timemula.Persistence.Repositories.DeptCollectionRepositories;
+using Timemula.Persistence.Repositories.DiseaseMainRepositories;
+using Timemula.Persistence.Repositories.DistrictRepositories;
+using Timemula.Persistence.Repositories.EducatorClassroomRepositories;
+using Timemula.Persistence.Repositories.EducatorDaysHoursRepositories;
+using Timemula.Persistence.Repositories.EducatorLessonCostRepositories;
+using Timemula.Persistence.Repositories.ErrLogRepositories;
+using Timemula.Persistence.Repositories.InstallmentMainRepositories;
+using Timemula.Persistence.Repositories.InstallmentSubRepositories;
+using Timemula.Persistence.Repositories.LessonEducatorRepositories;
+using Timemula.Persistence.Repositories.LessonRepositories;
+using Timemula.Persistence.Repositories.MeetingRequestRepositories;
+using Timemula.Persistence.Repositories.PackageClassroomRepositories;
+using Timemula.Persistence.Repositories.ParentTypeRepositories;
+using Timemula.Persistence.Repositories.ParticipantRepositories;
+using Timemula.Persistence.Repositories.ParticipantTypeRepositories;
+using Timemula.Persistence.Repositories.PaymentRepositories;
+using Timemula.Persistence.Repositories.PaymentTypeRepositories;
+using Timemula.Persistence.Repositories.ProductRepositories;
+using Timemula.Persistence.Repositories.SalaryTypeRepositories;
+using Timemula.Persistence.Repositories.SearchResourceRepositories;
+using Timemula.Persistence.Repositories.StaffRepositories;
+using Timemula.Persistence.Repositories.StaffTypeRepositories;
+using Timemula.Persistence.Repositories.SubCategoryRepositories;
+using Timemula.Persistence.Repositories.SubServiceClassroomRepositories;
+using Timemula.Persistence.Repositories.SubServiceRepositories;
+using Timemula.Persistence.Repositories.SupplierRepositories;
+using Timemula.Persistence.Repositories.UserRepositories;
+
+namespace Timemula.Persistence;
+
+public static class TimemulaPersistenceServiceCollection
+{
+    public static IServiceCollection AddTimemulaPersistence(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddHttpContextAccessor();
+        services.AddScoped<SaveChangeInterceptor>();
+
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IArtServiceRepository, ArtServiceRepository>();
+        services.AddScoped<IBloodGroupRepository, BloodGroupRepository>();
+        services.AddScoped<IClassroomRepository, ClassroomRepository>();
+        services.AddScoped<ICustomerRepository, CustomerRepository>();
+        services.AddScoped<IParentTypeRepository, ParentTypeRepository>();
+        services.AddScoped<IPaymentTypeRepository, PaymentTypeRepository>();
+        services.AddScoped<ISalaryTypeRepository, SalaryTypeRepository>();
+        services.AddScoped<ISearchResourceRepository, SearchResourceRepository>();
+        services.AddScoped<IStaffRepository, StaffRepository>();
+        services.AddScoped<IStaffTypeRepository, StaffTypeRepository>();
+        services.AddScoped<ISubServiceRepository, SubServiceRepository>();
+        services.AddScoped<ISubServiceClassroomRepository, SubServiceClassroomRepository>();
+        services.AddScoped<IErrLogRepository, ErrLogRepository>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
+        services.AddScoped<ISubCategoryRepository, SubCategoryRepository>();
+        services.AddScoped<IArtPackageRepository, ArtPackageRepository>();
+        services.AddScoped<IParticipantType, ParticipantTypeRepo>();
+        services.AddScoped<IParticipantRepository, ParticipantRepository>();
+        services.AddScoped<ICustomerLessonRepository, CustomerLessonRepository>();
+        services.AddScoped<IPackageClassroomRepository, PackageClassroomRepository>();
+        services.AddScoped<ILessonRepository, LessonRepository>();
+        services.AddScoped<ILessonEducatorRepository, LessonEducatorRepository>();
+        services.AddScoped<IAccountingTransactionRepositoy, AccountingTransactionRepository>();
+        services.AddScoped<IEducatorClassroomRepository, EducatorClassroomRepository>();
+        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<ISupplierRepository, SupplierRepository>();
+        services.AddScoped<IDeptCollectionRepository, DeptCollectionRepository>();
+        services.AddScoped<IPaymentRepository, PaymentRepository>();
+        services.AddScoped<ICashBoxRepository, CashBoxRepository>();
+        services.AddScoped<ICashBoxTransactionRepository, CashBoxTransactionRepository>();
+        services.AddScoped<IActualCustomerLessonRepository, ActualCustomerLessonRepository>();
+        services.AddScoped<IEducatorLessonCostRepository, EducatorLessonCostRepository>();
+        services.AddScoped<ICustomerLessonTempRepository, CustomerLessonTempRepository>();
+        services.AddScoped<IEducatorDaysHoursRepository, EducatorDaysHoursRepository>();
+        services.AddScoped<ICustomerInstallmentRepository, CustomerInstallmentRepository>();
+        services.AddScoped<IInstallmentMainRepository, InstallmentMainRepository>();
+        services.AddScoped<IInstallmentSubRepository, InstallmentSubRepository>();
+        services.AddScoped<IDiseaseMainRepository, DiseaseMainRepository>();
+        services.AddScoped<ICustomerHealthRepository, CustomerHealthRepository>();
+        services.AddScoped<IMeetingRequestRepository, MeetingRequestRepository>();
+        services.AddScoped<ICompanyRepository, CompanyRepository>();
+        services.AddScoped<ICityRepository, CityRepository>();
+        services.AddScoped<IDistrictRepository, DistrictRepository>();
+
+        services.AddDbContext<TimemulaDbContext>((sp, options) =>
+        {
+            var config = sp.GetRequiredService<IConfiguration>();
+            var interceptor = sp.GetRequiredService<SaveChangeInterceptor>();
+
+            options.UseNpgsql(configuration.GetConnectionString("DefaultConnectionString"),
+                m => m.MigrationsAssembly("Timemula.Persistence"));
+            options.AddInterceptors(interceptor);
+        });
+
+        return services;
+    }
+}

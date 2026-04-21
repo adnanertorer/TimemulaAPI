@@ -1,0 +1,60 @@
+version: "3.8"
+
+networks:
+  timemula-net:
+    driver: bridge
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: timemula-db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - timemula-pgdata:/var/lib/postgresql/data
+    networks:
+      - timemula-net
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  timemula.webapi:
+    container_name: timemula-webapi
+    build:
+      context: .
+      dockerfile: Timemula.WebApi/Dockerfile
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnectionString: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      UserTokenOptions__Audience: ${TOKEN_Audience}
+      UserTokenOptions__Issuer: ${TOKEN_Issuer}
+      UserTokenOptions__SecurityKey: ${TOKEN_SecurityKey}
+      EmailSettings__SmtpServer: ${EMAIL_SmtpServer}
+      EmailSettings__SenderEmail: ${EMAIL_SenderEmail}
+      EmailSettings__SenderPassword: ${EMAIL_SenderPassword}
+    volumes:
+      - timemula-uploads:/app/wwwroot/lesson-images
+    ports:
+      - "5000:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - timemula-net
+    restart: always
+
+volumes:
+  timemula-uploads:
+  timemula-pgdata:
